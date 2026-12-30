@@ -1,0 +1,6 @@
+{
+  "name": "City Computer – Jaipur Computer & Hardware Store",
+  "description": "Shop genuine laptops, custom gaming PCs, graphics cards, monitors, and computer components in Jaipur with GST billing and local delivery.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

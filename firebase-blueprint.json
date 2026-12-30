@@ -1,0 +1,309 @@
+{
+  "entities": {
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized store owner or delegated administrator account.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "maxLength": 160 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "role": { "type": "string", "enum": ["owner", "manager"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "displayName", "role", "createdAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Product category managed from the admin panel.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "slug": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$", "maxLength": 90 },
+        "description": { "type": "string", "maxLength": 400 },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "iconKey": { "type": "string", "maxLength": 40 },
+        "sortOrder": { "type": "number" },
+        "enabled": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "slug", "description", "sortOrder", "enabled", "createdAt", "updatedAt"]
+    },
+    "Brand": {
+      "title": "Brand",
+      "description": "Hardware manufacturer or OEM brand.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "slug": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$", "maxLength": 70 },
+        "description": { "type": "string", "maxLength": 300 },
+        "enabled": { "type": "boolean" },
+        "sortOrder": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "slug", "enabled", "sortOrder", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Storefront computer hardware product with flexible specifications.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 3, "maxLength": 140 },
+        "slug": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$", "maxLength": 160 },
+        "sku": { "type": "string", "minLength": 2, "maxLength": 50 },
+        "categoryId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "categoryName": { "type": "string", "maxLength": 80 },
+        "categorySlug": { "type": "string", "maxLength": 90 },
+        "brandId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "brandName": { "type": "string", "maxLength": 60 },
+        "price": { "type": "number" },
+        "originalPrice": { "type": "number" },
+        "stock": { "type": "number" },
+        "soldCount": { "type": "number" },
+        "condition": { "type": "string", "enum": ["New", "Refurbished"] },
+        "warranty": { "type": "string", "maxLength": 120 },
+        "shortSpecs": { "type": "string", "maxLength": 180 },
+        "description": { "type": "string", "maxLength": 4000 },
+        "images": { "type": "array" },
+        "specs": { "type": "object" },
+        "visualKey": { "type": "string", "maxLength": 40 },
+        "featured": { "type": "boolean" },
+        "bestSeller": { "type": "boolean" },
+        "newArrival": { "type": "boolean" },
+        "enabled": { "type": "boolean" },
+        "allowBackorder": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "name",
+        "slug",
+        "sku",
+        "categoryId",
+        "categoryName",
+        "categorySlug",
+        "brandId",
+        "brandName",
+        "price",
+        "originalPrice",
+        "stock",
+        "soldCount",
+        "condition",
+        "warranty",
+        "shortSpecs",
+        "description",
+        "images",
+        "specs",
+        "featured",
+        "bestSeller",
+        "newArrival",
+        "enabled",
+        "allowBackorder",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer order placed directly without online payment gateway. Contains PII restricted to owner admin.",
+      "type": "object",
+      "properties": {
+        "orderNumber": { "type": "string", "pattern": "^CC-[0-9]{4}-[0-9A-Z]{4,8}$", "maxLength": 32 },
+        "customerName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "customerPhone": { "type": "string", "pattern": "^[0-9+\\-\\s]{10,16}$", "maxLength": 20 },
+        "customerEmail": { "type": "string", "maxLength": 160 },
+        "address": { "type": "string", "minLength": 5, "maxLength": 300 },
+        "city": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "state": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "pinCode": { "type": "string", "pattern": "^[1-9][0-9]{5}$", "maxLength": 10 },
+        "notes": { "type": "string", "maxLength": 600 },
+        "internalNotes": { "type": "string", "maxLength": 1500 },
+        "items": { "type": "array" },
+        "subtotal": { "type": "number" },
+        "discount": { "type": "number" },
+        "shippingFee": { "type": "number" },
+        "total": { "type": "number" },
+        "status": {
+          "type": "string",
+          "enum": ["New", "Confirmed", "Processing", "Ready for Dispatch", "Shipped", "Delivered", "Cancelled"]
+        },
+        "paymentStatus": { "type": "string", "enum": ["Pending", "Paid", "Refunded"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "orderNumber",
+        "customerName",
+        "customerPhone",
+        "customerEmail",
+        "address",
+        "city",
+        "state",
+        "pinCode",
+        "notes",
+        "internalNotes",
+        "items",
+        "subtotal",
+        "discount",
+        "shippingFee",
+        "total",
+        "status",
+        "paymentStatus",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "OrderItem": {
+      "title": "OrderItem",
+      "description": "Immutable line item snapshot preserving product name, SKU, and price at checkout time.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 140 },
+        "sku": { "type": "string", "maxLength": 50 },
+        "brandName": { "type": "string", "maxLength": 60 },
+        "price": { "type": "number" },
+        "quantity": { "type": "number" },
+        "lineTotal": { "type": "number" }
+      },
+      "required": ["productId", "name", "sku", "brandName", "price", "quantity", "lineTotal"]
+    },
+    "OrderStatusHistory": {
+      "title": "OrderStatusHistory",
+      "description": "Audit trail of order status updates performed by the store owner.",
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["New", "Confirmed", "Processing", "Ready for Dispatch", "Shipped", "Delivered", "Cancelled"]
+        },
+        "paymentStatus": { "type": "string", "enum": ["Pending", "Paid", "Refunded"] },
+        "note": { "type": "string", "maxLength": 500 },
+        "updatedBy": { "type": "string", "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["status", "paymentStatus", "note", "updatedBy", "createdAt"]
+    },
+    "InventoryLog": {
+      "title": "InventoryLog",
+      "description": "Stock adjustment history recorded by the owner.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "productName": { "type": "string", "maxLength": 140 },
+        "sku": { "type": "string", "maxLength": 50 },
+        "previousStock": { "type": "number" },
+        "newStock": { "type": "number" },
+        "delta": { "type": "number" },
+        "reason": { "type": "string", "maxLength": 240 },
+        "updatedBy": { "type": "string", "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "productName", "sku", "previousStock", "newStock", "delta", "reason", "updatedBy", "createdAt"]
+    },
+    "Customer": {
+      "title": "Customer",
+      "description": "Store customer directory entry (admin-only PII).",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 100 },
+        "phone": { "type": "string", "maxLength": 20 },
+        "email": { "type": "string", "maxLength": 160 },
+        "city": { "type": "string", "maxLength": 80 },
+        "state": { "type": "string", "maxLength": 80 },
+        "ordersCount": { "type": "number" },
+        "totalValue": { "type": "number" },
+        "lastOrderAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "phone", "email", "city", "state", "ordersCount", "totalValue", "lastOrderAt"]
+    },
+    "StoreSettings": {
+      "title": "StoreSettings",
+      "description": "Publicly readable store branding, contact info, shipping rules, policies, and promo banner settings.",
+      "type": "object",
+      "properties": {
+        "storeName": { "type": "string", "maxLength": 100 },
+        "tagline": { "type": "string", "maxLength": 180 },
+        "storeEmail": { "type": "string", "maxLength": 160 },
+        "notificationEmail": { "type": "string", "maxLength": 160 },
+        "storePhone": { "type": "string", "maxLength": 30 },
+        "whatsappNumber": { "type": "string", "maxLength": 30 },
+        "address": { "type": "string", "maxLength": 300 },
+        "city": { "type": "string", "maxLength": 80 },
+        "state": { "type": "string", "maxLength": 80 },
+        "pinCode": { "type": "string", "maxLength": 10 },
+        "gstNumber": { "type": "string", "maxLength": 30 },
+        "currency": { "type": "string", "maxLength": 8 },
+        "shippingCharge": { "type": "number" },
+        "freeShippingThreshold": { "type": "number" },
+        "lowStockThreshold": { "type": "number" },
+        "heroTitle": { "type": "string", "maxLength": 120 },
+        "heroSubtitle": { "type": "string", "maxLength": 300 },
+        "heroPromoLabel": { "type": "string", "maxLength": 100 },
+        "shippingPolicy": { "type": "string", "maxLength": 2500 },
+        "warrantyPolicy": { "type": "string", "maxLength": 2500 },
+        "returnPolicy": { "type": "string", "maxLength": 2500 },
+        "privacyPolicy": { "type": "string", "maxLength": 2500 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "storeName",
+        "storeEmail",
+        "storePhone",
+        "whatsappNumber",
+        "address",
+        "city",
+        "state",
+        "pinCode",
+        "currency",
+        "shippingCharge",
+        "freeShippingThreshold",
+        "lowStockThreshold",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Authorized owner and admin users."
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Hardware product categories."
+    },
+    "/brands/{brandId}": {
+      "schema": { "$ref": "#/entities/Brand" },
+      "description": "Computer hardware brands."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Full product catalog."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders (create allowed for checkout; read/update/delete admin-only)."
+    },
+    "/orders/{orderId}/items/{itemId}": {
+      "schema": { "$ref": "#/entities/OrderItem" },
+      "description": "Immutable snapshots of ordered line items."
+    },
+    "/orders/{orderId}/history/{historyId}": {
+      "schema": { "$ref": "#/entities/OrderStatusHistory" },
+      "description": "Admin-managed order status history."
+    },
+    "/inventoryLogs/{logId}": {
+      "schema": { "$ref": "#/entities/InventoryLog" },
+      "description": "Admin-only inventory adjustment history."
+    },
+    "/customers/{customerId}": {
+      "schema": { "$ref": "#/entities/Customer" },
+      "description": "Admin-only customer directory."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/StoreSettings" },
+      "description": "Public storefront configuration at /settings/store."
+    }
+  }
+}
